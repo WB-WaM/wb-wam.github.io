@@ -133,7 +133,7 @@ $('simulation-table').querySelector('tbody').append(bestRow,oursRow);
 const results={
   sim:{eyebrow:'HumanoidArena · SONIC',value:'81.9',title:'Mean success across seven tasks.',description:'WB-WAM exceeds the strongest reported SONIC baseline on all seven HumanoidArena tasks, spanning locomotion, posture adjustment, and object interaction.',footnote:'Baseline results are reported by HumanoidArena under the SONIC setting.'},
   real:{eyebrow:'Five real-world tasks',value:'84.0',title:'Mean success on the physical robot.',description:'The advantage extends to physical task execution. Without PICO mid-training, WB-WAM achieves 84.0% mean success across five tasks, compared with 80.0% for OpenWAM, the strongest evaluated baseline.',footnote:'Six baselines · Same task-specific robot demonstrations · 20 trials per task and policy.',chart:'Mean success rate (%)',rows:[['ACT',20],['π₀.₅',52],['GR00T N1.6',42],['Fast-WAM',6],['DiT4DiT',31],['OpenWAM',80],['WB-WAM',84,true]]},
-  pico:{eyebrow:'Task-aligned PICO transfer',value:'73.8',title:'Mid-training with fewer robot demonstrations.',description:'Task-aligned PICO mid-training achieves higher mean success with 30 robot demonstrations per task than direct post-training with 100, reducing robot demonstration requirements by 70%.',footnote:'Four-task transfer study. PICO includes human demonstrations of the evaluated tasks.',chart:'Mean success rate (%)',rows:[['Direct · 30',48.75],['Direct · 100',65],['PICO + 30',73.75,true]]}
+  pico:{eyebrow:'Task-aligned PICO transfer',value:'73.75',decimals:2,title:'Mid-training with fewer robot demonstrations.',description:'Task-aligned PICO mid-training achieves higher mean success with 30 robot demonstrations per task than direct post-training with 100, reducing robot demonstration requirements by 70%.',footnote:'Four-task transfer study (Table III). PICO includes human demonstrations of the evaluated tasks.',chart:'Mean success rate (%)',rows:[['Direct · 30',48.75],['Direct · 100',65],['PICO + 30',73.75,true]]}
 };
 function selectResult(key,focus=false){
   const r=results[key];
@@ -156,7 +156,7 @@ function selectResult(key,focus=false){
     }
     const track=document.createElement('div');track.className='bar-track';track.setAttribute('aria-hidden','true');
     const fill=document.createElement('div');fill.className='bar-fill';fill.dataset.width=value;track.append(fill);
-    const number=document.createElement('span');number.className='bar-value';number.textContent=value.toFixed(1)+'%';
+    const number=document.createElement('span');number.className='bar-value';number.textContent=value.toFixed(r.decimals??1)+'%';
     row.append(label,track,number);return row;
   }));
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.width+'%')));
